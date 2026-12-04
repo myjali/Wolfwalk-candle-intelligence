@@ -2,41 +2,506 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820"><title>WolfWalk | Candle Intelligence</title>
+<title>WolfWalk V5.4.4 · Startup Fix</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1118;--panel:#141e29;--panel2:#1b2936;--line:#2b3b49;--txt:#edf3f7;--muted:#9aabb9;--gold:#e6ad48;--green:#43c58a;--red:#ef7373}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,sans-serif}header{padding:20px 18px 14px;border-bottom:1px solid var(--line);background:#101923;position:sticky;top:0;z-index:2}.brand{font-weight:800;letter-spacing:2px;color:var(--gold);font-size:21px}header small{display:block;color:var(--muted);margin-top:4px}.wrap{max-width:1050px;margin:auto;padding:16px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.panel h2{font-size:14px;letter-spacing:1px;color:var(--gold);margin:0 0 12px}.clock{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}.sub,.notice{font-size:12px;color:var(--muted);line-height:1.5}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:var(--panel2);padding:9px;border-radius:9px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{font-size:15px}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 4px}.field input,.field select{width:100%;min-width:0;background:#0c151e;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{background:var(--gold);color:#17202a;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}.analysis{line-height:1.55;color:#d7e1e8}.analysis strong{color:white}.tag{display:inline-block;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:800;margin-right:6px}.bull{background:#153d31;color:#75e0b2}.neutral{background:#3a3425;color:#f1cb7b}.section{margin-top:14px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{color:var(--muted)}.empty{color:var(--muted);padding:12px 0}.footer{color:var(--muted);font-size:11px;text-align:center;padding:22px}@media(max-width:700px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root{color-scheme:dark;--bg:#10151c;--panel:#19222d;--muted:#9aa8b7;--line:#2c3948;--green:#38c58a;--red:#ef7373;--amber:#e7b75b;--blue:#79aee8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf3f8;font:15px system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:4px 0}.sub,.muted{color:var(--muted);font-size:12px}.pill{border:1px solid var(--line);border-radius:20px;padding:6px 10px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.card,.chartbox,.report{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.k{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}.v{font-size:20px;font-weight:700;margin-top:5px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button{background:#263545;color:#fff;border:1px solid #405267;border-radius:9px;padding:9px 13px;font-weight:600}button.active{background:#315c4c;border-color:var(--green)}
+svg{width:100%;height:auto;display:block}.status{margin:10px 0;padding:10px;border-radius:9px;background:#202b37;color:var(--muted);font-size:13px}
+.rows{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:7px 0;font-size:13px}
+.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}.blue{color:var(--blue)}
+.report{margin-top:12px}.report h2{font-size:17px;margin:2px 0 10px}.report h3{font-size:14px;margin:14px 0 5px;color:#dce8f4}
+.narrative{font-size:14px;line-height:1.65;color:#e4ebf2}.narrative p{margin:7px 0}.narrative ul{padding-left:19px;margin:6px 0}.narrative li{margin:5px 0}
+.verdict{border-left:3px solid var(--amber);padding:9px 11px;background:#202b37;border-radius:0 8px 8px 0;margin:10px 0;font-weight:600}
+.tfline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.zonegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}.zonecard{border:1px solid var(--line);border-radius:10px;padding:11px;background:#141d27}.zonetop{display:flex;justify-content:space-between;gap:8px;align-items:center}.zonetag{font-size:10px;border-radius:20px;padding:4px 8px;border:1px solid var(--line);white-space:nowrap}.zonecard p{font-size:12px;line-height:1.5;color:#dce5ed;margin:7px 0}.zonecard strong{font-size:14px}.zoneempty{padding:12px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:13px}.zonelegend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:8px}.alertitem{border:1px solid var(--line);border-left:3px solid var(--blue);background:#141d27;border-radius:9px;padding:10px;margin:8px 0}.alertitem.success{border-left-color:var(--green)}.alertitem.warning{border-left-color:var(--amber)}.alertitem.danger{border-left-color:var(--red)}.alertitem .topline{display:flex;justify-content:space-between;gap:8px;align-items:center}.alertitem p{font-size:12px;line-height:1.5;margin:6px 0;color:#dce5ed}.alertitem time{font-size:10px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.zonecard .muted{font-size:11px}
+@media(max-width:560px){.zonegrid{grid-template-columns:1fr}}
+footer{margin:18px 0;color:var(--muted);font-size:11px;line-height:1.5}
+@media(max-width:560px){.v{font-size:16px}.rows{grid-template-columns:1fr}.narrative{font-size:13px}}
 </style></head>
-<body>
-<header><div class="brand">WOLFWALK <span style="color:#edf3f7">/ CANDLE INTELLIGENCE</span></div><small>OBSERVE · CALCULATE · EXPLAIN</small></header>
-<main class="wrap">
-<div class="topline"><div><b>XAU/USD · Multi-timeframe observation</b><div class="sub">H4 context → H1 behaviour → M15 decision timeframe</div></div><span class="pill">MANUAL DATA · NO LIVE MT5 FEED</span></div>
+<body><main>
+<div class="top"><div><h1>🐺 WOLFWALK · MARKET INTELLIGENCE · V5.4.4</h1><div class="sub">XAUUSD · Observe. Calculate. Explain.</div></div><span id="connection" class="pill">Connecting…</span>
+<div id="feedDiagnostics" class="muted" style="margin-top:8px;font-size:12px;line-height:1.7">
+H4: waiting · H1: waiting · M15: waiting
+</div></div>
+<section class="report" id="alertCentre" style="margin-top:12px">
+ <div class="top"><h2>🐺 WolfWalk Alert Centre</h2><span id="alertCount" class="pill">0 alerts</span></div>
+ <div id="alertHeadline" class="verdict">Monitoring market developments. No new alerts yet.</div>
+ <div id="alertFeed" class="narrative"><div class="zoneempty">Alerts will appear here when price approaches, enters, reacts to or invalidates an H4/H1 zone.</div></div>
+ <div class="top" style="margin-top:10px"><span class="muted">Session alert history · newest first</span><button id="clearAlerts" type="button">Clear history</button></div>
+</section>
 <div class="grid">
-<section class="panel"><h2>H4 CANDLE CLOCK</h2><div class="clock" id="h4clock">--:--:--</div><div class="sub" id="h4remain">Broker time not configured</div><div class="stats" style="margin-top:12px"><div class="stat"><span>H1 candles remaining</span><b id="h1left">—</b></div><div class="stat"><span>M15 candles remaining</span><b id="m15left">—</b></div></div></section>
-<section class="panel"><h2>H1 CANDLE CLOCK</h2><div class="clock" id="h1clock">--:--:--</div><div class="sub">Time until current H1 candle closes</div></section>
-<section class="panel"><h2>M15 CANDLE CLOCK</h2><div class="clock" id="m15clock">--:--:--</div><div class="sub">Reassess after each completed M15 candle</div></section>
+ <div class="card"><div class="k">Latest XAUUSD close</div><div id="price" class="v">—</div><div id="quoteTime" class="muted">Waiting for feed</div></div>
+ <div class="card"><div class="k">Market condition</div><div id="condition" class="v">—</div><div id="conditionNote" class="muted">Awaiting multi-timeframe analysis</div></div>
+ <div class="card"><div class="k">Next refresh</div><div id="countdown" class="v">15:00</div><div class="muted">15-minute cycle</div></div>
 </div>
-<section class="panel"><h2>BROKER TIME CONFIGURATION</h2><div class="formgrid"><div class="field"><label>Broker UTC offset</label><select id="offset"><option value="0">UTC +0</option><option value="1">UTC +1</option><option value="2">UTC +2</option><option value="3">UTC +3</option><option value="4">UTC +4</option><option value="5">UTC +5</option><option value="6">UTC +6</option><option value="7">UTC +7</option><option value="8" selected>UTC +8</option><option value="9">UTC +9</option><option value="-1">UTC -1</option><option value="-2">UTC -2</option><option value="-3">UTC -3</option><option value="-4">UTC -4</option><option value="-5">UTC -5</option></select></div><div class="field"><label>Broker time now (optional)</label><input id="brokerTime" type="datetime-local"></div><div class="field"><label>Time basis</label><input value="Device clock + UTC offset" disabled></div><div class="field"><label>Reminder</label><input value="Match MT5 server time" disabled></div></div><div class="actions"><button class="secondary" id="applyTime">Apply time setting</button></div><p class="notice">Countdown uses the configured broker UTC offset or manually entered broker time. Confirm candle boundaries against MT5. Broker session boundaries and daylight-saving rules can differ.</p></section>
-<section class="panel section"><h2>CANDLE INPUT · ENTER OHLC FROM MT5</h2><p class="notice">Enter Open, High, Low and Close for the latest candle on each timeframe. Use completed candles for stable comparison. Current candles are provisional.</p>
-<div class="grid"><div><h2>H4 · CONTEXT</h2><div class="formgrid" id="h4fields"></div></div><div><h2>H1 · BEHAVIOUR</h2><div class="formgrid" id="h1fields"></div></div><div><h2>M15 · DECISION</h2><div class="formgrid" id="m15fields"></div></div></div>
-<div class="actions"><button id="analyse">Calculate candle structure</button><button class="secondary" id="sample">Load illustrative sample</button><button class="secondary" id="clear">Clear values</button></div></section>
-<section class="panel section"><h2>WOLFWALK MARKET READING</h2><div id="reading" class="analysis empty">Enter OHLC data and select Calculate. WolfWalk will describe candle structure and timeframe alignment. It will not create a trade signal from missing data.</div></section>
-<section class="panel section"><h2>CANDLE STRUCTURE DETAILS</h2><div class="tablewrap"><table><thead><tr><th>TF</th><th>Direction</th><th>Body %</th><th>Upper wick %</th><th>Lower wick %</th><th>Range</th></tr></thead><tbody id="details"><tr><td colspan="6" class="empty">No candle data calculated.</td></tr></tbody></table></div></section>
-<p class="notice section">This is a decision-support prototype, not an execution system. It does not connect to MT5, fetch live prices, or place trades. No forecast or probability is implied. Live broker data requires a separate read-only MT5 bridge.</p><div class="footer">WOLFWALK · TRADE SMART. WE WAIT.</div>
+<div class="controls"><button class="active" id="refresh">Refresh analysis</button><span class="pill">H4 → H1 → M15</span></div>
+<div class="chartbox"><div class="top"><strong>XAUUSD · M15 supporting chart</strong><span id="barCount" class="muted">No bars yet</span></div><svg id="chart" viewBox="0 0 760 300"><text x="380" y="150" text-anchor="middle" fill="#9aa8b7">Waiting for market data…</text></svg><div class="muted">Latest unfinished candle is outlined. Structural analysis uses completed candles only.</div></div>
+
+<section class="report">
+ <div class="top"><h2>Market Intelligence Report</h2><span id="reportTime" class="muted">Not yet generated</span></div>
+ <div id="executive" class="narrative">WolfWalk is waiting for H4, H1 and M15 candle data. The report will describe observed price behaviour, not predict the next move.</div>
+ <div class="verdict" id="verdict">Current stance: WAIT — analysis pending.</div>
+ <h3>1. H4 · Higher-timeframe context</h3><div id="h4report" class="narrative">Awaiting data.</div>
+ <h3>2. H1 · Developing market behaviour</h3><div id="h1report" class="narrative">Awaiting data.</div>
+ <h3>3. M15 · Decision timeframe</h3><div id="m15report" class="narrative">Awaiting data.</div>
+ <h3>4. Multi-timeframe reading</h3><div id="alignment" class="narrative">Awaiting data.</div>
+ <h3>5. Primary Active Zones · H4 / H1</h3><div id="zoneSummary" class="narrative">Waiting for zone analysis.</div><div id="zones" class="zonegrid"></div><div class="zonelegend"><span><i class="dot" style="background:#38c58a"></i>Demand</span><span><i class="dot" style="background:#ef7373"></i>Supply</span><span>Only the nearest valid supply and demand zones are promoted. Other candidates remain in the expandable background inventory.</span></div>
+ <h3>6. What WolfWalk is watching next</h3><div id="watch" class="narrative">Awaiting data.</div>
+ <h3>Evidence snapshot</h3><div id="evidence"></div>
+</section>
+<div id="status" class="status">Connecting to public XAUUSD candle feed. No API key required.</div>
+<footer>Data source: biquote public API. Indicative third-party feed; it may differ from Elev8 pricing and candle construction. V5.3 restores the original V5 data-fetch and refresh mechanism. It promotes only the nearest valid supply above price and nearest valid demand below price; other candidates remain in the background inventory. This is an evidence-based market commentary prototype, not a trade signal or financial advice. Only completed candles are used for structure. Data refreshes every 15 minutes; alert checks run on each successful refresh while the page is open. Alert history is stored in this browser when storage is available. No push notifications are used; alerts cannot run while the page is closed. Timestamps from the feed are UTC.</footer>
 </main>
 <script>
-const ids=['h4','h1','m15'],labels=['Open','High','Low','Close'];
-ids.forEach(id=>{const root=document.getElementById(id+'fields');labels.forEach(n=>{const d=document.createElement('div');d.className='field';d.innerHTML='<label>'+n+'</label><input type="number" step="0.001" id="'+id+n.toLowerCase()+'" placeholder="0.000">';root.appendChild(d)})});
-let offset=8,manualNow=null,manualSetAt=Date.now();
-const pad=n=>String(n).padStart(2,'0');
-function fmt(ms){let s=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)}
-function brokerDate(){return manualNow?new Date(manualNow.getTime()+Date.now()-manualSetAt):new Date(Date.now()+offset*3600000)}
-function tick(){const d=brokerDate(),mins=d.getUTCHours()*60+d.getUTCMinutes(),sec=d.getUTCSeconds();const rem=p=>p*60-((mins%p)*60+sec),a=rem(240),b=rem(60),c=rem(15);document.getElementById('h4clock').textContent=fmt(a*1000);document.getElementById('h1clock').textContent=fmt(b*1000);document.getElementById('m15clock').textContent=fmt(c*1000);document.getElementById('h1left').textContent=Math.ceil(a/3600);document.getElementById('m15left').textContent=Math.ceil(a/900);document.getElementById('h4remain').textContent='Broker time '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds())+' · UTC'+(offset>=0?'+':'')+offset}
-setInterval(tick,250);tick();
-document.getElementById('applyTime').onclick=()=>{offset=Number(document.getElementById('offset').value);const v=document.getElementById('brokerTime').value;if(v){manualNow=new Date(v);manualSetAt=Date.now()}else manualNow=null;tick()};
-function candle(id){const v=labels.map(n=>Number(document.getElementById(id+n.toLowerCase()).value));if(v.some(x=>!Number.isFinite(x))||v.some(x=>x<=0))return null;const[o,h,l,c]=v;if(h<Math.max(o,c)||l>Math.min(o,c)||h<l||h===l)return null;const r=h-l;return{dir:c>o?'Bullish':c<o?'Bearish':'Doji',body:Math.abs(c-o)/r*100,up:(h-Math.max(o,c))/r*100,low:(Math.min(o,c)-l)/r*100,range:r}}
-function desc(x){if(!x)return'No valid OHLC values supplied. ';let s=x.dir+' candle. ';s+=x.body>=65?'Large real body suggests decisive movement within this candle. ':x.body<=20?'Small body suggests limited net progress or indecision. ':'Moderate body shows some directional progress. ';if(x.up>x.low*1.6&&x.up>20)s+='Prominent upper wick shows rejection near the high. ';if(x.low>x.up*1.6&&x.low>20)s+='Prominent lower wick shows rejection near the low. ';return s}
-document.getElementById('analyse').onclick=()=>{const xs=ids.map(candle),names=['H4','H1','M15'],tb=document.getElementById('details');tb.innerHTML='';xs.forEach((x,i)=>{const tr=document.createElement('tr');tr.innerHTML=x?'<td>'+names[i]+'</td><td>'+x.dir+'</td><td>'+x.body.toFixed(1)+'</td><td>'+x.up.toFixed(1)+'</td><td>'+x.low.toFixed(1)+'</td><td>'+x.range.toFixed(3)+'</td>':'<td>'+names[i]+'</td><td colspan="5">Missing or invalid OHLC</td>';tb.appendChild(tr)});let t='';if(xs.some(x=>!x)){t='Some timeframes have missing or invalid OHLC values. Complete all three sets before comparing structure.'}else{const[a,b,c]=xs,same=a.dir===b.dir&&b.dir===c.dir&&a.dir!=='Doji',opp=a.dir!==c.dir&&a.dir!=='Doji'&&c.dir!=='Doji';t='<p><span class="tag '+(same?'bull':'neutral')+'">'+(same?'THREE-TIMEFRAME ALIGNMENT':opp?'H4 / M15 DISAGREEMENT':'MIXED STRUCTURE')+'</span></p><p><b>H4 context:</b> '+desc(a)+'</p><p><b>H1 behaviour:</b> '+desc(b)+'</p><p><b>M15 decision timeframe:</b> '+desc(c)+'</p><p><b>Interpretation:</b> '+(same?'All three supplied candles point in the same direction. This is alignment, not proof of continuation.':opp?'M15 points against H4. Treat this as disagreement; do not assume a reversal.':'The timeframes are mixed or neutral; clean directional agreement is not present.')+'</p><p><b>WolfWalk stance:</b> WAIT for the next completed M15 candle and reassess. No entry, stop-loss, target, or probability is inferred from one candle per timeframe.</p>'}const r=document.getElementById('reading');r.className='analysis';r.innerHTML=t};
-document.getElementById('sample').onclick=()=>{const s={h4:[2650,2670,2640,2665],h1:[2660,2670,2657,2664],m15:[2662,2668,2660,2666]};ids.forEach(id=>labels.forEach((n,i)=>document.getElementById(id+n.toLowerCase()).value=s[id][i]));const r=document.getElementById('reading');r.className='analysis';r.textContent='Illustrative sample loaded. Press Calculate to inspect it. These figures are fictional, not live market prices.'};
-document.getElementById('clear').onclick=()=>{ids.forEach(id=>labels.forEach(n=>document.getElementById(id+n.toLowerCase()).value=''));const r=document.getElementById('reading');r.className='analysis empty';r.textContent='Values cleared. Enter OHLC data from MT5.';document.getElementById('details').innerHTML='<tr><td colspan="6" class="empty">No candle data calculated.</td></tr>'};
+const API='https://biquote.io/api/XAUUSD/ohlc';
+const $=id=>document.getElementById(id);
+let data={m15:[],h1:[],h4:[]},nextAt=Date.now()+900000;
+const fmt=(x,d=2)=>Number(x).toFixed(d);
+const signed=(x)=>x>0?'higher':x<0?'lower':'unchanged';
+function setStatus(t,c=''){ $('status').textContent=t;$('status').className='status '+c; }
+function completed(bars){return bars.filter(b=>!b.isOpen).sort((a,b)=>new Date(a.openTime)-new Date(b.openTime));}
+function feedStage(tf,state,detail=''){
+ const el=$('feedDiagnostics');
+ const key=tf.toUpperCase();
+ const current=el.dataset[key]||'waiting';
+ el.dataset[key]=state+(detail?' — '+detail:'');
+ el.textContent=['4h','1h','15m'].map(k=>{
+  const label=k.toUpperCase(),v=el.dataset[label]||'waiting';
+  return label+': '+v;
+ }).join('   ·   ');
+}
+async function fetchTf(tf,limit=120){
+ const label=tf.toUpperCase();
+ feedStage(tf,'requesting');
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),10000);
+ try{
+  const r=await fetch(`${API}?interval=${tf}&limit=${limit}`,{
+   cache:'no-store',signal:controller.signal
+  });
+  if(!r.ok)throw Error('HTTP '+r.status);
+  feedStage(tf,'response received','reading JSON');
+  const j=await r.json();
+  if(!Array.isArray(j.bars)||!j.bars.length)throw Error('empty or unexpected candle response');
+  const bars=j.bars.slice().sort((a,b)=>new Date(a.openTime)-new Date(b.openTime));
+  feedStage(tf,'OK',bars.length+' candles');
+  return bars;
+ }catch(e){
+  const message=e.name==='AbortError'?'timeout after 10 seconds':e.message;
+  feedStage(tf,'FAILED',message);
+  throw Error(label+' feed failed: '+message+' (possible network, CORS or provider issue)');
+ }finally{clearTimeout(timer);}
+}
+function swingPoints(a,left=2,right=2){
+ let highs=[],lows=[];
+ for(let i=left;i<a.length-right;i++){
+  let h=+a[i].high,l=+a[i].low,sh=true,sl=true;
+  for(let k=i-left;k<=i+right;k++){if(k===i)continue;if(+a[k].high>=h)sh=false;if(+a[k].low<=l)sl=false;}
+  if(sh)highs.push({i,p:h});if(sl)lows.push({i,p:l});
+ }
+ return {highs,lows};
+}
+function structure(a){
+ if(a.length<12)return {label:'Insufficient structure',detail:'Not enough completed candles to assess a sequence of swing highs and lows.',highs:[],lows:[]};
+ const s=swingPoints(a),hh=s.highs.slice(-2),ll=s.lows.slice(-2);
+ let up=hh.length===2&&ll.length===2&&hh[1].p>hh[0].p&&ll[1].p>ll[0].p;
+ let down=hh.length===2&&ll.length===2&&hh[1].p<hh[0].p&&ll[1].p<ll[0].p;
+ let label=up?'Higher highs and higher lows':down?'Lower highs and lower lows':'Mixed / developing structure';
+ let last=+a.at(-1).close,priorHigh=s.highs.at(-1),priorLow=s.lows.at(-1),breakout='';
+ if(priorHigh&&last>priorHigh.p)breakout='Latest close is above the most recent confirmed swing high.';
+ else if(priorLow&&last<priorLow.p)breakout='Latest close is below the most recent confirmed swing low.';
+ else breakout='Latest close remains between the most recent confirmed swing boundaries.';
+ return {label,detail:breakout,highs:s.highs,lows:s.lows,up,down,priorHigh,priorLow};
+}
+function candleRead(b){
+ let o=+b.open,c=+b.close,h=+b.high,l=+b.low,range=h-l,body=Math.abs(c-o),upper=h-Math.max(o,c),lower=Math.min(o,c)-l;
+ if(!range)return {text:'The latest completed candle has no measurable range.',direction:'neutral',range,bodyPct:0,upperPct:0,lowerPct:0};
+ let bodyPct=body/range*100,upperPct=upper/range*100,lowerPct=lower/range*100;
+ let direction=c>o?'bullish':c<o?'bearish':'neutral',text='';
+ if(bodyPct>=65)text='A relatively decisive candle body shows directional control during this bar.';
+ else if(upperPct>=45)text='A long upper wick shows price traded higher but did not hold those highs by the close.';
+ else if(lowerPct>=45)text='A long lower wick shows price traded lower but did not hold those lows by the close.';
+ else if(bodyPct<25)text='A small real body indicates hesitation or balance; the candle alone does not establish control.';
+ else text='The candle shows moderate directional movement without an unusually dominant wick.';
+ return {text,direction,range,bodyPct,upperPct,lowerPct};
+}
+function volatility(a){
+ if(a.length<20)return {label:'Insufficient history',ratio:1,avg:0,last:0};
+ let ranges=a.map(b=>+b.high-+b.low),last=ranges.at(-1),base=ranges.slice(-15,-1).reduce((x,y)=>x+y,0)/14,ratio=base?last/base:1;
+ return {label:ratio>1.5?'Range expansion':ratio<.65?'Range contraction':'Near recent average',ratio,avg:base,last};
+}
+function equalLevels(points,tolerance){
+ if(points.length<2)return null;
+ let p=points.at(-1).p,q=points.at(-2).p;
+ return Math.abs(p-q)<=tolerance?((p+q)/2):null;
+}
+function sweepRead(a,s){
+ let b=a.at(-1),ph=s.priorHigh,pl=s.priorLow;
+ if(ph&&+b.high>ph.p&&+b.close<ph.p)return 'The latest candle moved above a confirmed swing high but closed back below it: a possible buy-side liquidity sweep.';
+ if(pl&&+b.low<pl.p&&+b.close>pl.p)return 'The latest candle moved below a confirmed swing low but closed back above it: a possible sell-side liquidity sweep.';
+ return 'No clear sweep of the latest confirmed swing boundary is visible in the latest completed candle.';
+}
+function analyze(a,tf){
+ let s=structure(a),b=a.at(-1),c=candleRead(b),v=volatility(a),price=+b.close;
+ let direction=c.direction==='bullish'?'closed higher':c.direction==='bearish'?'closed lower':'closed near its open';
+ let structureSentence=s.label+'. '+s.detail;
+ let rangeSentence=v.label.toLowerCase()+'; latest range '+fmt(v.last)+' versus recent average '+fmt(v.avg)+'.';
+ let equalHigh=equalLevels(s.highs.slice(-3),Math.max(price*.0005,.15)),equalLow=equalLevels(s.lows.slice(-3),Math.max(price*.0005,.15));
+ return {tf,s,b,price,c,v,structureSentence,rangeSentence,sweep:sweepRead(a,s),equalHigh,equalLow,
+  bias:s.up?'bullish':s.down?'bearish':'mixed'};
+}
+function renderTf(id,x){
+ let extra=[];
+ extra.push(`<p>The latest completed ${x.tf.toUpperCase()} candle ${x.c.direction==='bullish'?'closed above its open':x.c.direction==='bearish'?'closed below its open':'closed at its open'} at <b>${fmt(x.price)}</b>. ${x.c.text}</p>`);
+ extra.push(`<p><b>Structure:</b> ${x.structureSentence}</p>`);
+ extra.push(`<p><b>Volatility:</b> ${x.rangeSentence}</p>`);
+ extra.push(`<p><b>Liquidity observation:</b> ${x.sweep}</p>`);
+ if(x.equalHigh)extra.push(`<p>Recent swing highs are clustered near ${fmt(x.equalHigh)}; this may be an area where buy-side liquidity is resting.</p>`);
+ if(x.equalLow)extra.push(`<p>Recent swing lows are clustered near ${fmt(x.equalLow)}; this may be an area where sell-side liquidity is resting.</p>`);
+ $(id).innerHTML=extra.join('');
+}
+function draw(d){
+ let W=760,H=300,L=12,R=12,T=18,B=28,v=d.flatMap(x=>[+x.high,+x.low]),hi=Math.max(...v),lo=Math.min(...v),rg=hi-lo||1,y=x=>T+(hi-x)/rg*(H-T-B),slot=(W-L-R)/d.length,cw=Math.max(3,slot*.52),s='';
+ for(let i=0;i<5;i++){let yy=T+i*(H-T-B)/4;s+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#405064" opacity=".55" stroke-dasharray="4 5"/><text x="${W-R}" y="${yy-3}" text-anchor="end" fill="#9aa8b7" font-size="10">${fmt(hi-i*rg/4)}</text>`}
+ d.forEach((b,i)=>{let x=L+i*slot+slot/2,up=+b.close>=+b.open,c=up?'#38c58a':'#ef7373',yo=y(Math.max(b.open,b.close)),yc=y(Math.min(b.open,b.close));s+=`<line x1="${x}" y1="${y(b.high)}" x2="${x}" y2="${y(b.low)}" stroke="${c}" stroke-width="1.5"/><rect x="${x-cw/2}" y="${yo}" width="${cw}" height="${Math.max(1,yc-yo)}" fill="${b.isOpen?'none':c}" stroke="${c}" stroke-width="${b.isOpen?2:1}"/>`});
+ $('chart').innerHTML=s;
+}
+
+// Supply & Demand Intelligence V1
+// Candidate = compact 1-4 candle base followed by a directional departure.
+// Full base high/low defines the zone. All lifecycle checks use completed bars.
+function atrValue(a, period=14){
+ const tr=[];
+ for(let i=1;i<a.length;i++){
+  const b=a[i],p=a[i-1];
+  tr.push(Math.max(+b.high-+b.low,Math.abs(+b.high-+p.close),Math.abs(+b.low-+p.close)));
+ }
+ const tail=tr.slice(-period);
+ return tail.length?tail.reduce((s,x)=>s+x,0)/tail.length:0;
+}
+function detectZones(bars,tf){
+ const a=completed(bars),atr=atrValue(a);
+ if(a.length<35||!atr)return [];
+ const swings=swingPoints(a),found=[];
+ // Search compact bases and measure the next 1-5 completed candles as departure.
+ for(let start=8;start<a.length-7;start++){
+  for(let len=1;len<=4;len++){
+   const end=start+len-1,base=a.slice(start,end+1);
+   const zHigh=Math.max(...base.map(b=>+b.high)),zLow=Math.min(...base.map(b=>+b.low)),zRange=zHigh-zLow;
+   if(zRange>atr*1.15)continue;
+   const next=a.slice(end+1,Math.min(a.length,end+6));
+   if(next.length<2)continue;
+   const upMove=Math.max(...next.map(b=>+b.high))-zHigh;
+   const downMove=zLow-Math.min(...next.map(b=>+b.low));
+   const upClose=Math.max(...next.map(b=>+b.close))-zHigh;
+   const downClose=zLow-Math.min(...next.map(b=>+b.close));
+   const upBody=next.reduce((s,b)=>s+Math.max(0,+b.close-+b.open),0);
+   const downBody=next.reduce((s,b)=>s+Math.max(0,+b.open-+b.close),0);
+   const upScore=Math.max(upMove,upClose*1.15)/atr;
+   const downScore=Math.max(downMove,downClose*1.15)/atr;
+   let side=null,dep=0,bodyShare=0;
+   if(upScore>=1.35&&upBody>downBody*1.25){side='demand';dep=upScore;bodyShare=upBody/Math.max(.0001,upBody+downBody)}
+   if(downScore>=1.35&&downBody>upBody*1.25&&downScore>dep){side='supply';dep=downScore;bodyShare=downBody/Math.max(.0001,upBody+downBody)}
+   if(!side)continue;
+   const departureEnd=end+1+next.findIndex(b=>side==='demand'?+b.close>zHigh:+b.close<zLow);
+   const pre=a.slice(Math.max(0,start-4),start);
+   const preMove=pre.length>=2?(+pre.at(-1).close-+pre[0].close):0;
+   const approachUp=preMove>atr*.25,approachDown=preMove< -atr*.25;
+   const pattern=side==='demand'?(approachDown?'DBR':'RBR'):(approachUp?'RBD':'DBD');
+   const bodyTops=base.map(b=>Math.max(+b.open,+b.close));
+   const bodyBottoms=base.map(b=>Math.min(+b.open,+b.close));
+   const proximal=side==='demand'?Math.max(...bodyTops):Math.min(...bodyBottoms);
+   const distal=side==='demand'?zLow:zHigh;
+   const post=a.slice(departureEnd+1);
+   let touches=0,penetrations=[],invalid=false,invalidAt=-1,deepest=0,reactionMax=0;
+   let inZone=false,firstTouchIndex=-1,lastTouchIndex=-1;
+   for(let j=departureEnd+1;j<a.length;j++){
+    const b=a[j],overlap=+b.high>=zLow&&+b.low<=zHigh;
+    if(overlap){
+     if(!inZone){touches++;if(firstTouchIndex<0)firstTouchIndex=j;lastTouchIndex=j;}
+     inZone=true;
+     const depth=side==='demand'?(zHigh-Math.max(zLow,+b.low))/Math.max(.0001,zRange):(+b.high-zLow)/Math.max(.0001,zRange);
+     deepest=Math.max(deepest,Math.min(1,depth));
+    } else inZone=false;
+    const broke=side==='demand'?+b.close<zLow-atr*.10:+b.close>zHigh+atr*.10;
+    if(broke){invalid=true;invalidAt=j;break;}
+   }
+   // A candidate is only considered valid if its departure closed beyond the base.
+   const departureBars=a.slice(end+1,Math.min(a.length,end+6));
+   const departureConfirmed=departureBars.some(b=>side==='demand'?+b.close>zHigh:+b.close<zLow);
+   if(!departureConfirmed)continue;
+   const bos=side==='demand'
+    ?swings.highs.some(p=>p.i<start&&p.p<Math.max(...departureBars.map(b=>+b.close))&&p.p>zHigh)
+    :swings.lows.some(p=>p.i<start&&p.p>Math.min(...departureBars.map(b=>+b.close))&&p.p<zLow);
+   const baseCompact=Math.max(0,1-zRange/(atr*1.15));
+   const departureQuality=Math.min(1,dep/2.5);
+   const score=Math.round((baseCompact*.25+departureQuality*.45+(bos?.20:0)+bodyShare*.10)*100);
+   const status=invalid?'invalidated':touches===0?'fresh':touches===1?'first retest':touches===2?'retested':'weakened';
+   const reaction=touches===0?'Not tested yet':(()=>{
+    const ix=firstTouchIndex,b=a[ix],sub=a.slice(ix,Math.min(a.length,ix+5));
+    if(!b||!sub.length)return 'Retest observed; reaction not yet measurable';
+    const move=side==='demand'?Math.max(...sub.map(x=>+x.high))-(+b.low):(+b.high)-Math.min(...sub.map(x=>+x.low));
+    const units=move/atr;
+    return units>=1?'Meaningful move away after touch':units>=.45?'Moderate move away after touch':'Limited movement away after touch';
+   })();
+   found.push({tf,side,pattern,low:zLow,high:zHigh,proximal,distal,start,end,departureEnd,departureATR:dep,baseATR:zRange/atr,bos,score,status,touches,deepest,reaction,invalid,invalidAt,lastTouchIndex,bodyShare});
+  }
+ }
+ // Keep the strongest candidate per overlapping cluster; do not present many duplicate bases.
+ found.sort((a,b)=>b.score-a.score||b.departureEnd-a.departureEnd);
+ const selected=[];
+ for(const z of found){
+  if(selected.some(q=>q.side===z.side&&Math.min(q.high,z.high)>=Math.max(q.low,z.low)))continue;
+  selected.push(z);
+ }
+ // Show nearby active zones first; retain invalidated zones as historical context.
+ const current=+a.at(-1).close;
+ selected.sort((x,y)=>{
+  const ax=x.status==='invalidated'?1:0,ay=y.status==='invalidated'?1:0;
+  if(ax!==ay)return ax-ay;
+  return Math.abs((x.low+x.high)/2-current)-Math.abs((y.low+y.high)/2-current);
+ });
+ return selected.slice(0,6);
+}
+function zoneNarrative(z,current){
+ const side=z.side==='demand'?'Demand':'Supply';
+ const grade=z.score>=78?'Strong evidence candidate':z.score>=58?'Moderate evidence candidate':'Lower evidence candidate';
+ const dist=current>z.high?((current-z.high)/Math.max(.01,current)*100):current<z.low?((z.low-current)/Math.max(.01,current)*100):0;
+ let lifecycle=z.status==='fresh'?'Fresh: no completed candle has revisited the zone since its departure. Original departure evidence is available, but a defensive retest is unproven.':
+ z.status==='first retest'?'First retest: price has revisited the zone once. The first reaction is being evaluated; do not assume the zone held.':
+ z.status==='retested'?'Retested: price has revisited the zone more than once. Freshness is reduced and stronger reaction evidence is required.':
+ z.status==='weakened'?'Weakened: repeated visits have occurred. Treat this zone with less confidence than a fresh candidate.':
+ 'Invalidated: a completed candle closed beyond the distal boundary plus the ATR buffer.';
+ return `<div class="zonecard"><div class="zonetop"><strong>${z.tf.toUpperCase()} ${side}</strong><span class="zonetag">${z.status.toUpperCase()}</span></div><p><b>${fmt(z.low)} – ${fmt(z.high)}</b></p><p><b>Traditional pattern:</b> ${z.pattern} · ${grade}</p><p><b>Zone boundaries:</b> proximal ${fmt(z.proximal)} · distal ${fmt(z.distal)}</p><p><b>WolfWalk evidence score:</b> ${z.score}/100 · departure ${fmt(z.departureATR,1)} ATR · base ${fmt(z.baseATR,2)} ATR</p><p><b>Departure evidence:</b> ${z.bodyShare>=.65?'Directional candle bodies dominated the departure.':'Departure included mixed candle-body contribution.'} ${z.bos?'A prior swing structure break was detected.':'No prior swing structure break was detected by the current rule.'}</p><p><b>Lifecycle:</b> ${lifecycle} Touches after departure: ${z.touches}.</p><p><b>Retest evidence:</b> ${z.reaction}</p><p class="muted">${dist?`Current price is approximately ${fmt(dist,2)}% ${current>z.high?'above':'below'} the zone.`:'Current price is inside the zone.'}</p></div>`;
+}
+function findZoneConfluences(zones){
+ const groups=[],used=new Set();
+ zones.forEach((z,i)=>{
+  if(used.has(i))return;
+  const matches=[];
+  zones.forEach((q,j)=>{
+   if(i===j||used.has(j)||q.side!==z.side||q.tf===z.tf)return;
+   if(Math.min(z.high,q.high)>=Math.max(z.low,q.low)){matches.push({q,j});}
+  });
+  if(matches.length){
+   const members=[z,...matches.map(x=>x.q)];
+   members.forEach(x=>{const j=zones.indexOf(x);if(j>=0)used.add(j);});
+   groups.push({side:z.side,members,low:Math.max(...members.map(x=>x.low)),high:Math.min(...members.map(x=>x.high))});
+  }
+ });
+ return groups;
+}
+function zoneDistance(z,current){
+ if(current>z.high)return current-z.high;
+ if(current<z.low)return z.low-current;
+ return 0;
+}
+function selectPrimaryZones(active,current){
+ // Treat an overlapping H4/H1 pair as one candidate unit.
+ const confluences=findZoneConfluences(active);
+ const used=new Set();
+ const units=[];
+ confluences.forEach(g=>{
+  g.members.forEach(z=>used.add(z));
+  units.push({side:g.side,members:g.members,low:g.low,high:g.high,
+   score:Math.max(...g.members.map(z=>z.score)),tfLabel:'H4 + H1 confluence'});
+ });
+ active.forEach(z=>{
+  if(!used.has(z))units.push({side:z.side,members:[z],low:z.low,high:z.high,
+   score:z.score,tfLabel:z.tf.toUpperCase()});
+ });
+ const choose=(side)=>{
+  const eligible=units.filter(u=>{
+   if(u.side!==side)return false;
+   // Supply must be above price or currently containing price;
+   // demand must be below price or currently containing price.
+   return side==='supply'?u.high>=current:u.low<=current;
+  });
+  eligible.sort((a,b)=>zoneDistance(a,current)-zoneDistance(b,current)
+   ||b.score-a.score
+   ||(a.high-a.low)-(b.high-b.low));
+  return eligible[0]||null;
+ };
+ return {supply:choose('supply'),demand:choose('demand'),units,confluences};
+}
+function primaryZoneCard(unit,current){
+ if(!unit)return '<div class="zoneempty">No valid zone on this side passed the current filters.</div>';
+ const z=unit.members.slice().sort((a,b)=>b.score-a.score)[0];
+ const side=unit.side==='demand'?'DEMAND':'SUPPLY';
+ const distance=zoneDistance(unit,current);
+ const lifecycle=z.status==='fresh'?'Fresh':
+  z.status==='first retest'?'First retest':
+  z.status==='retested'?'Retested':
+  z.status==='weakened'?'Weakened':'Invalidated';
+ const members=unit.members.map(x=>`${x.tf.toUpperCase()} ${x.pattern}`).join(' · ');
+ const distanceText=distance===0?'Current price is inside this zone.':
+  `${fmt(distance,2)} price units from the nearest boundary.`;
+ return `<div class="zonecard"><div class="zonetop"><strong>${unit.tfLabel} ${side}</strong><span class="zonetag">PRIMARY</span></div><p><b>${fmt(unit.low)} – ${fmt(unit.high)}</b></p><p><b>Zone evidence:</b> ${unit.score}/100 · ${lifecycle}</p><p><b>Source:</b> ${members}</p><p><b>Boundary:</b> proximal ${fmt(z.proximal)} · distal ${fmt(z.distal)}</p><p><b>Departure:</b> ${fmt(z.departureATR,1)} ATR · base ${fmt(z.baseATR,2)} ATR · ${z.bos?'structure break detected':'no structure break detected'}</p><p><b>Retests:</b> ${z.touches} · ${z.reaction}</p><p class="muted">${distanceText}</p></div>`;
+}
+function supplyDemandReport(h4bars,h1bars,current){
+ const zones=[...detectZones(h4bars,'h4'),...detectZones(h1bars,'h1')];
+ const active=zones.filter(z=>z.status!=='invalidated');
+ const demand=active.filter(z=>z.side==='demand'),supply=active.filter(z=>z.side==='supply');
+ const fresh=active.filter(z=>z.status==='fresh').length;
+ const selected=selectPrimaryZones(active,current);
+ let summary='';
+ if(!zones.length)summary='<p>No qualifying H4 or H1 zones were detected using the current traditional-pattern and departure filters. This does not prove that no zone exists; the algorithm may be selective or the available history may be insufficient.</p>';
+ else summary=`<p>WolfWalk detected <b>${active.length} valid candidate zones</b> in the background: ${demand.length} demand and ${supply.length} supply. ${fresh} remain fresh. Only the nearest valid supply above price and nearest valid demand below price are promoted as primary zones.</p><p><b>Selection rule:</b> distance is measured from current price to the nearest zone boundary. Overlapping H4/H1 zones are treated as one confluence area. Zone strength is retained as evidence context and does not override proximity.</p><p><b>Historical evidence:</b> base compactness, departure distance relative to ATR, directional candle-body dominance, prior swing break, freshness and retest behaviour. Scores are evidence rankings, <b>not probabilities</b>.</p>`;
+ const selectedCards=primaryZoneCard(selected.supply,current)+primaryZoneCard(selected.demand,current);
+ const selectedCount=(selected.supply?1:0)+(selected.demand?1:0);
+ const hiddenCount=Math.max(0,active.length-selectedCount);
+ const html=`<div class="zonegrid">${selectedCards}</div><details style="margin-top:10px"><summary class="muted" style="cursor:pointer;padding:8px 0">Background zone inventory · ${active.length} detected · ${hiddenCount} not promoted</summary><div class="zonegrid">${zones.length?zones.map(z=>zoneNarrative(z,current)).join(''):'<div class="zoneempty">No historical candidates.</div>'}</div></details>`;
+ const watch=[];
+ if(selected.supply)watch.push(`Primary supply: ${selected.supply.tfLabel} at ${fmt(selected.supply.low)}–${fmt(selected.supply.high)}. Distance to nearest boundary: ${fmt(zoneDistance(selected.supply,current),2)}. Wait for approach and M15 evidence; do not assume rejection.`);
+ else watch.push('No valid primary supply zone is currently available above price.');
+ if(selected.demand)watch.push(`Primary demand: ${selected.demand.tfLabel} at ${fmt(selected.demand.low)}–${fmt(selected.demand.high)}. Distance to nearest boundary: ${fmt(zoneDistance(selected.demand,current),2)}. Wait for approach and M15 evidence; do not assume support.`);
+ else watch.push('No valid primary demand zone is currently available below price.');
+ watch.push('On zone entry, M15 is checked for rejection, a close back out of the zone, follow-through and a local swing break. A wick alone is not confirmation.');
+ watch.push('A close beyond the distal boundary with an ATR buffer invalidates the candidate under this initial rule. Repeated visits reduce freshness but do not prove that resting orders have been consumed.');
+ const primaryZones=[...(selected.supply?.members||[]),...(selected.demand?.members||[])];
+ return {zones,primaryZones,summary,html,watch,confluences:selected.confluences,selected};
+}
+// WolfWalk Alert Centre V4 — in-page only, no push notifications.
+let alertHistory=[];
+const ALERT_STORE='wolfwalk_alert_history_v4';
+try{alertHistory=JSON.parse(localStorage.getItem(ALERT_STORE)||'[]');if(!Array.isArray(alertHistory))alertHistory=[];}catch(e){alertHistory=[];}
+function saveAlerts(){try{localStorage.setItem(ALERT_STORE,JSON.stringify(alertHistory.slice(0,40)));}catch(e){}}
+function alertTypeClass(type){return type==='CONFIRMED'?'success':type==='FAILED'?'danger':type==='PARTIAL'||type==='REACTION'?'warning':'';}
+
+function renderAlerts(){
+ $('alertCount').textContent=alertHistory.length+' alerts';
+ if(!alertHistory.length){$('alertHeadline').textContent='Monitoring market developments. No new alerts yet.';$('alertFeed').innerHTML='<div class="zoneempty">No alert events recorded. WolfWalk checks H4/H1 zones against completed M15 candles whenever data refreshes.</div>';return;}
+ const latest=alertHistory[0];
+ $('alertHeadline').textContent='Latest: '+latest.type+' — '+latest.title;
+ $('alertFeed').innerHTML=alertHistory.slice(0,12).map(a=>`<div class="alertitem ${alertTypeClass(a.type)}"><div class="topline"><b>${a.type} · ${a.title}</b><time>${a.time}</time></div><p>${a.message}</p><p class="muted">${a.tf} · XAUUSD ${a.price}</p></div>`).join('');
+}
+function addAlert(type,title,message,tf,price,eventKey){
+ if(alertHistory.some(a=>a.key===eventKey))return;
+ alertHistory.unshift({type,title,message,tf,price:fmt(price),time:new Date().toLocaleString(),key:eventKey});
+ alertHistory=alertHistory.slice(0,40);saveAlerts();
+}
+function monitorZoneAlerts(zones,m15bars){
+ const m=completed(m15bars);if(m.length<8)return;
+ const last=m.at(-1),prev=m.slice(-8,-1),price=+last.close,atr=atrValue(m);
+ if(!atr)return;
+ const active=zones.filter(z=>z.status!=='invalidated');
+ const groups=findZoneConfluences(active);
+ const grouped=new Set();
+ groups.forEach(g=>g.members.forEach(z=>grouped.add(z)));
+ const units=[...groups,...active.filter(z=>!grouped.has(z)).map(z=>({side:z.side,members:[z],low:z.low,high:z.high}))];
+ for(const unit of units){
+  const side=unit.side,low=unit.low,high=unit.high;
+  const tfLabel=unit.members.length>1?'H4 + H1':unit.members[0].tf.toUpperCase();
+  const label=unit.members.length>1?`${tfLabel} ${side} confluence`:`${tfLabel} ${side} zone`;
+  const overlap=+last.high>=low&&+last.low<=high;
+  const nearDistance=Math.max(atr*.30,(high-low)*.20);
+  const distance=price>high?price-high:price<low?low-price:0;
+  const directionOk=side==='demand'?+last.close>+last.open:+last.close<+last.open;
+  const candleRange=+last.high-+last.low||1;
+  const rejection=side==='demand'?(Math.min(+last.open,+last.close)-+last.low)/candleRange>.45:
+    (+last.high-Math.max(+last.open,+last.close))/candleRange>.45;
+  const distal=side==='demand'?Math.min(...unit.members.map(z=>z.distal)):Math.max(...unit.members.map(z=>z.distal));
+  const broke=side==='demand'?+last.close<distal-atr*.10:+last.close>distal+atr*.10;
+  const eventBase=`${unit.members.map(z=>z.tf+'-'+Math.round(z.low*100)+'-'+Math.round(z.high*100)).join('_')}-${last.openTime}`;
+  if(broke){
+   addAlert('FAILED',`${label} invalidated`,`The latest completed M15 candle closed beyond the combined distal boundary ${fmt(distal)} with the ATR buffer. The previous zone outlook is no longer valid.`, 'M15',price,eventBase+'-failed');
+   continue;
+  }
+  if(overlap){
+   if(directionOk&&rejection){
+    addAlert('REACTION',`${label} reaction developing`,`Price entered the ${unit.members.length>1?'shared H4/H1 area':'zone'} and the latest completed M15 candle shows directional rejection. This is an early reaction observation, not yet a confirmed structural reversal.`, 'M15',price,eventBase+'-reaction');
+   }else{
+    addAlert('REACTION',`${label} entered`,`Price entered ${unit.members.length>1?'an overlapping H4/H1 area':'the zone'}, but the latest completed M15 candle has not shown clear directional rejection. Wait for further evidence.`, 'M15',price,eventBase+'-entry');
+   }
+   continue;
+  }
+  const recentTouch=prev.some(b=>+b.high>=low&&+b.low<=high);
+  if(recentTouch){
+   const touchBar=prev.find(b=>+b.high>=low&&+b.low<=high)||prev.at(-1);
+   const swing=swingPoints(m.slice(-12));
+   const structureBreak=side==='demand'?swing.highs.some(p=>p.p<price&&p.p>high):swing.lows.some(p=>p.p>price&&p.p<low);
+   const moved=side==='demand'?price-(+touchBar.low):(+touchBar.high)-price;
+   if(moved>=atr*.75&&directionOk&&structureBreak){
+    addAlert('CONFIRMED',`${label} outlook confirmed`,`After the recent zone touch, price moved away by at least 0.75 M15 ATR and a local structure break was detected. Monitor continuation; this is not an entry instruction.`, 'M15',price,eventBase+'-confirmed');
+   }else if(moved>=atr*.30&&directionOk){
+    addAlert('PARTIAL',`${label} partial reaction`,`Price moved away from the zone, but M15 follow-through and structure evidence are not yet strong enough for confirmation.`, 'M15',price,eventBase+'-partial');
+   }
+  }else if(distance<=nearDistance){
+   addAlert('WATCH',`${label} approaching`,`Price is within the monitoring distance of ${unit.members.length>1?'an overlapping H4/H1 area':'this candidate zone'}. No reaction has been confirmed.`, 'M15',price,eventBase+'-approach');
+  }
+ }
+}
+
+function report(){
+ let h4=analyze(completed(data.h4),'h4'),h1=analyze(completed(data.h1),'h1'),m=analyze(completed(data.m15),'m15');
+ let sd=supplyDemandReport(data.h4,data.h1,m.price);
+ monitorZoneAlerts(sd.primaryZones,data.m15);
+ renderAlerts();
+ $('zoneSummary').innerHTML=sd.summary;
+ $('zones').innerHTML=sd.html;
+ renderTf('h4report',h4);renderTf('h1report',h1);renderTf('m15report',m);
+ let all=[h4.bias,h1.bias,m.bias],bull=all.filter(x=>x==='bullish').length,bear=all.filter(x=>x==='bearish').length;
+ let aligned=bull===3?'bullish':bear===3?'bearish':bull>=2?'leaning bullish':bear>=2?'leaning bearish':'mixed';
+ let stance='WAIT';let reason='Timeframes are not fully aligned. WolfWalk will not force a directional conclusion from mixed evidence.';
+ if(bull===3||bear===3){
+  let m15Confirm=(m.bias===h4.bias&&m.bias===h1.bias);
+  if(m15Confirm){stance='WATCH FOR SETUP';reason='The three timeframes currently show aligned structure. This is context, not an entry signal; wait for a clear M15 reaction and a defined risk level.'}
+ } else if(m.bias==='mixed')reason='The decision timeframe is structurally mixed. Wait for price to confirm a break and hold beyond a meaningful swing level.';
+ else if(h4.bias!==m.bias)reason='M15 is moving against the H4 structure. Treat this as a counter-directional move until H4 context changes or M15 shows a convincing reversal structure.';
+ $('condition').textContent=aligned.toUpperCase();$('conditionNote').textContent=`H4 ${h4.bias} · H1 ${h1.bias} · M15 ${m.bias}`;
+ $('verdict').textContent='Current stance: '+stance+' — '+reason;
+ $('executive').innerHTML=`<p><b>Market summary:</b> Gold's current completed-candle structure is ${aligned}. H4 is ${h4.bias}, H1 is ${h1.bias}, and M15 is ${m.bias}. The latest completed M15 candle closed at <b>${fmt(m.price)}</b>.</p><p><b>What the evidence says:</b> ${h4.s.label} on H4; ${h1.s.label.toLowerCase()} on H1; and ${m.s.label.toLowerCase()} on M15. These are structural observations from completed candles, not predictions.</p>`;
+ $('alignment').innerHTML=`<p>At present, the timeframes are <b>${aligned}</b>. H4 provides the larger context, H1 describes the intermediate behaviour, and M15 is the decision timeframe.</p><p>${bull===3||bear===3?'All three timeframes currently point in the same structural direction. Alignment alone does not justify an entry.':'The readings are not fully aligned. The difference between timeframes means the market has not yet provided a clean multi-timeframe picture.'}</p>`;
+ let watch=sd.watch.slice();
+ if(m.s.priorHigh)watch.push(`Watch the M15 swing high near ${fmt(m.s.priorHigh.p)}. A close above it followed by a hold or successful retest would provide stronger evidence of upward continuation.`);
+ if(m.s.priorLow)watch.push(`Watch the M15 swing low near ${fmt(m.s.priorLow.p)}. A close below it followed by acceptance underneath would provide stronger evidence of downward continuation.`);
+ watch.push('If price breaks a level but quickly closes back inside the prior range, treat the move cautiously; it may be a failed breakout or liquidity sweep.');
+ watch.push('Wait for the next completed M15 candle. Do not treat an unfinished candle as confirmation.');
+ $('watch').innerHTML='<ul>'+watch.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+ $('evidence').innerHTML=[
+  ['H4 structure',h4.s.label],['H1 structure',h1.s.label],['M15 structure',m.s.label],
+  ['M15 candle anatomy',`Body ${fmt(m.c.bodyPct,0)}% · upper wick ${fmt(m.c.upperPct,0)}% · lower wick ${fmt(m.c.lowerPct,0)}%`],
+  ['M15 range behaviour',m.v.label],['M15 liquidity check',m.sweep],['Primary active zones',sd.primaryZones.length],['Fresh candidate zones',sd.zones.filter(z=>z.status==='fresh').length]
+ ].map(x=>`<div class="tfline"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ $('reportTime').textContent='Generated '+new Date().toLocaleTimeString();
+ $('price').textContent=fmt(m.price);$('quoteTime').textContent='Last completed M15 close · '+new Date(m.b.openTime).toLocaleString();
+ $('barCount').textContent=`M15 ${completed(data.m15).length} · H1 ${completed(data.h1).length} · H4 ${completed(data.h4).length} closed bars`;
+ draw(data.m15.slice(-48));
+}
+let refreshInProgress=false;
+async function refreshAll(){
+ if(refreshInProgress)return;
+ refreshInProgress=true;
+ $('refresh').disabled=true;
+ $('refresh').textContent='Checking feeds…';
+ $('connection').textContent='Checking feeds…';$('connection').className='pill';
+ const diag=$('feedDiagnostics');
+ ['H4','H1','15M'].forEach(k=>{diag.dataset[k]='waiting';});
+ diag.textContent='H4: waiting · H1: waiting · M15: waiting';
+ setStatus('Checking each market-data feed independently. Each request has a 10-second timeout…');
+ try{
+  const [h4,h1,m15]=await Promise.all([fetchTf('4h',120),fetchTf('1h',120),fetchTf('15m',120)]);
+  data={h4,h1,m15};
+  if(completed(h4).length<20||completed(h1).length<20||completed(m15).length<20)throw Error('Not enough completed candle history for analysis');
+  report();$('connection').textContent='Feed responding';$('connection').className='pill good';
+  setStatus('H4, H1 and M15 data received. Narrative, dual-layer Supply & Demand and confluence analysis generated from completed candles. Verify prices against Elev8 MT5; this public feed may differ.','good');
+  nextAt=Date.now()+900000;
+ }catch(e){
+  $('connection').textContent='Feed error';$('connection').className='pill bad';
+  setStatus('Market-data check stopped: '+e.message+'. The timeframe statuses above identify which request failed.','bad');
+ }finally{
+  refreshInProgress=false;
+  $('refresh').disabled=false;
+  $('refresh').textContent='Refresh analysis';
+ }
+}
+$('clearAlerts').onclick=()=>{alertHistory=[];saveAlerts();renderAlerts();};
+renderAlerts();
+$('refresh').onclick=refreshAll;refreshAll();
+setInterval(()=>{let s=Math.max(0,Math.ceil((nextAt-Date.now())/1000));$('countdown').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(s===0)refreshAll()},1000);
 </script></body></html>
